@@ -1,0 +1,33 @@
+<?php
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SiteController as Site;
+Route::get('/',[Site::class,'home'])->name('home');
+Route::get('/vila',[Site::class,'villas'])->name('villas');
+Route::get('/vila/{slug}',[Site::class,'detail'])->name('detail');
+Route::match(['get','post'],'/rekomendasi',[Site::class,'recommend'])->name('recommend');
+Route::post('/reservasi',[Site::class,'reserve'])->name('reserve');
+Route::get('/cek-status',[Site::class,'status'])->name('status');
+Route::get('/login',[Site::class,'loginForm'])->name('login');
+Route::post('/login',[Site::class,'login']);
+Route::post('/logout',[Site::class,'logout'])->middleware('auth');
+Route::prefix('panel')->middleware('auth')->group(function(){
+ Route::get('/dashboard',[Site::class,'dashboard']);
+ Route::get('/vila',[Site::class,'panelVillas']);
+ Route::get('/vila/create',[Site::class,'createVila']);
+ Route::post('/vila',[Site::class,'saveVila']);
+ Route::get('/vila/{vila}/edit',[Site::class,'editVila']);
+ Route::put('/vila/{vila}',[Site::class,'updateVila']);
+ Route::delete('/vila/{vila}',[Site::class,'deleteVila']);
+ Route::patch('/vila/{vila}/terbitkan',[Site::class,'publish'])->middleware('role:admin');
+ Route::get('/galeri',[Site::class,'galleries']);
+ Route::post('/galeri',[Site::class,'saveGallery']);
+ Route::delete('/galeri/{gallery}',[Site::class,'deleteGallery']);
+ Route::get('/unit',[Site::class,'units']);
+ Route::post('/unit',[Site::class,'saveUnit']);
+ Route::delete('/unit/{unit}',[Site::class,'deleteUnit']);
+ Route::get('/reservasi',[Site::class,'reservations']);
+ Route::patch('/reservasi/{reservasi}/status',[Site::class,'reservationStatus']);
+ Route::get('/pengguna',[Site::class,'users'])->middleware('role:admin');
+ Route::post('/pengguna',[Site::class,'saveUser'])->middleware('role:admin');
+ Route::delete('/pengguna/{user}',[Site::class,'deleteUser'])->middleware('role:admin');
+});
